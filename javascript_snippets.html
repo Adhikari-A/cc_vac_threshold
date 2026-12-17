@@ -1,0 +1,48 @@
+<script>
+document.addEventListener("click", function(event) {
+  const link = event.target.closest('a[href^="http"]');
+  if (!link) return;
+
+  event.preventDefault();
+  window.open(
+    link.href,
+    "newwindow",
+    `left=0,top=0,width=${screen.availWidth},height=${screen.availHeight}`
+  );
+});
+</script>
+
+<!-- ==================================== -->
+
+<script>
+window.addEventListener("load", function () {
+
+  function restartVideos(slide) {
+    if (!slide) return;
+
+    slide.querySelectorAll("video.restart-video").forEach(function(video) {
+      video.currentTime = 0;
+      video.play().catch(() => {});
+    });
+  }
+
+  function stopVideos(slide) {
+    if (!slide) return;
+
+    slide.querySelectorAll("video.restart-video").forEach(function(video) {
+      video.pause();
+      video.currentTime = 0;
+    });
+  }
+
+  Reveal.on("slidechanged", function(event) {
+    stopVideos(event.previousSlide);
+    restartVideos(event.currentSlide);
+  });
+
+  if (Reveal.isReady()) {
+    restartVideos(Reveal.getCurrentSlide());
+  }
+});
+</script>
+
